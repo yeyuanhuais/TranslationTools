@@ -1,0 +1,22 @@
+{
+  "type": "Tipe",
+  "name": "Name",
+  "description": "Description",
+  "value": "Value",
+  "unit": "Units",
+  "color": "Color",
+  "size": "size",
+  "weight": "Weight",
+  "price": "Price",
+  "quantity": "Quantity",
+  "create_time": "Creation Time",
+  "update_time": "Updated time",
+  "create_user": "Create a user",
+  "update_user": "Update User",
+  "status": "Status",
+  "remark": "Note",
+  "is_deleted": "whether delete",
+  "is_enabled": "whether to enable",
+  "is_visible": "Visibility",
+  "is_active": "Is active?"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "类型",
+  "name": "名称",
+  "description": "描述",
+  "value": "值",
+  "unit": "单位",
+  "color": "颜色",
+  "size": "大小",
+  "weight": "重量",
+  "price": "价格",
+  "quantity": "数量",
+  "create_time": "创建时间",
+  "update_time": "更新时间",
+  "create_user": "创建用户",
+  "update_user": "更新用户",
+  "status": "状态",
+  "remark": "备注",
+  "is_deleted": "是否删除",
+  "is_enabled": "是否启用",
+  "is_visible": "是否可见",
+  "is_active": "是否激活"
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Translation Tools</title>
+    <style>
+      :root {
+        /* Light theme - blue & white */
+        --bg: #f7fafc; /* light gray */
+        --surface: #ffffff; /* white */
+        --card: #ffffff; /* white */
+        --border: #e5e7eb; /* light border */
+        --text: #0f172a; /* slate-900 */
+        --muted: #64748b; /* slate-500 */
+        --accent: #2563eb; /* blue-600 */
+        --accent-hover: #1d4ed8; /* blue-700 */
+        --focus: #93c5fdaa; /* blue-300 translucent */
+        --danger: #dc2626; /* red-600 */
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .container {
+        padding: 18px 22px 22px;
+      }
+      h2 {
+        margin: 0 0 14px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+      h3 {
+        margin: 0 0 10px;
+        font-weight: 600;
+        color: #464646;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      textarea {
+        width: 100%;
+        height: 240px;
+        background: #ffffff;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        outline: none;
+      }
+      textarea:focus {
+        box-shadow: 0 0 0 3px var(--focus);
+        border-color: #6b7890;
+      }
+      select,
+      input {
+        background: #ffffff;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 10px;
+        outline: none;
+      }
+      select:focus,
+      input:focus {
+        box-shadow: 0 0 0 3px var(--focus);
+        border-color: #6b7890;
+      }
+      select {
+        min-width: 260px;
+      }
+      .right {
+        display: grid;
+        grid-auto-flow: column;
+        gap: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 14px;
+      }
+      .panel {
+        border: 1px solid var(--border);
+        background: var(--card);
+        padding: 14px;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+        margin-top: 10px;
+      }
+      .footer {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .statusline {
+        margin-bottom: 12px;
+        min-height: 18px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .monospace {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
+      button {
+        padding: 9px 14px;
+        background: var(--accent);
+        color: white;
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.05s ease;
+      }
+      button:hover {
+        background: var(--accent-hover);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .status {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .errors {
+        color: var(--danger);
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .statusline {
+        margin-bottom: 12px;
+        min-height: 18px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .toolbar-right {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .status.warning {
+        color: #b91c1c;
+        font-weight: 600;
+      }
+      /* Highlight import button when needed */
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+        }
+      }
+      .pulse {
+        animation: pulse 1.6s ease-out infinite;
+      }
+      /* Original key-value area */
+      #pairs {
+        color: #1f2937; /* slate-800 for better readability */
+        background: #f8fafc; /* subtle light background */
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        max-height: 360px;
+        overflow: auto;
+        line-height: 1.4;
+        font-size: 13px;
+        min-height: 84%;
+      }
+      /* Settings dialog refinements */
+      dialog {
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.45);
+      }
+      #settingsDialog h3 {
+        margin-bottom: 6px;
+      }
+      #settingsDialog .row {
+        margin-bottom: 10px;
+      }
+      #settingsDialog label {
+        color: var(--muted);
+        width: 160px;
+      }
+      #settingsDialog input {
+        width: 100%;
+      }
+      #settingsDialog .help {
+        color: var(--muted);
+        margin: -4px 0 8px;
+        display: block;
+      }
+      #settingsDialog .actions {
+        justify-content: flex-end;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="topbar">
+        <div class="left">
+          <h2>翻译小工具</h2>
+        </div>
+        <div class="right">
+          <button id="btnOpen">导入中文 JSON</button>
+          <button id="btnTranslate">开始翻译</button>
+          <button id="btnTest" title="用当前提供方连通性测试">测试连通性</button>
+          <button id="btnSettings">设置</button>
+        </div>
+      </div>
+      <div class="statusline"><span id="status" class="status"></span></div>
+
+      <div class="grid">
+        <div class="panel">
+          <h3>原始键值（扁平化）</h3>
+          <pre id="pairs" class="monospace"></pre>
+        </div>
+        <div class="panel">
+          <h3>翻译设置</h3>
+          <div style="display: grid; grid-template-columns: 1fr; gap: 10px">
+            <div class="group">
+              <p class="group-title">目标语言</p>
+              <select id="langs" multiple size="4" style="width: 100%;font-size: 14px;">
+                <option value="en">English (en)</option>
+                <option value="zh-TW">繁體中文 (zh-TW)</option>
+                <option value="pt">Português (pt)</option>
+                <option value="pt-BR">Português (Brasil) (pt-BR)</option>
+              </select>
+            </div>
+            <div class="group" style="display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center">
+              <p class="group-title" style="grid-column: 1 / -1; margin-bottom: 0">提供方</p>
+              <label for="provider" class="status" style="margin: 0">选择</label>
+              <select id="provider" style="width: 100%">
+                <option value="auto" selected>自动（Google Free→Bing→百度→MyMemory）</option>
+                <option value="google_free">Google Free（第三方库）</option>
+                <option value="google_official">Google Translate API（官方，需Key）</option>
+                <option value="bing">Bing（Microsoft Translator，需要密钥）</option>
+                <option value="baidu">百度翻译（需要密钥）</option>
+              </select>
+            </div>
+            <div class="group" style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+              <div class="toolbar-left">
+              </div>
+              <div class="toolbar-right">
+                <select id="exportLang">
+                  <option value="" selected disabled>选择导出语言</option>
+                </select>
+                <button id="btnExport">导出 JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>翻译结果</h3>
+        <textarea id="output" class="monospace" readonly style="width: 97%;"></textarea>
+        <div id="errors" class="errors monospace"></div>
+        <details style="margin-top: 8px">
+          <summary class="status">错误详情（展开查看每条错误）</summary>
+          <pre id="errorDetails" class="monospace" style="max-height: 180px; overflow: auto"></pre>
+        </details>
+      </div>
+
+      <dialog id="settingsDialog">
+        <form method="dialog" style="min-width: 520px">
+          <h3>密钥设置</h3>
+          <span class="help">在对应平台创建凭据后填入，未配置的项将不会被调用。</span>
+          <div class="row">
+            <label>Google API Key</label>
+            <input id="googleKey" type="password" />
+          </div>
+          <small class="help">Google Cloud Console → APIs & Services → Credentials → Create API key（需先启用 Cloud Translation API）</small>
+          <div class="row">
+            <label>HTTP(S) 代理</label>
+            <input id="proxyUrl" value="http://127.0.0.1:7890" placeholder="http://127.0.0.1:7890" type="text" />
+          </div>
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 10px 0" />
+          <div class="row">
+            <label>Bing Key</label>
+            <input id="bingKey" type="password" />
+          </div>
+          <small class="help">Azure Portal → 创建 Translator 资源 → Keys and Endpoint（同时记录 Region）</small>
+          <div class="row">
+            <label>Bing Region</label>
+            <input id="bingRegion" type="text" />
+          </div>
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 10px 0" />
+          <div class="row">
+            <label>百度 AppID</label>
+            <input id="baiduAppId" type="text" />
+          </div>
+          <small class="help">百度翻译开放平台 → 管理控制台 → 应用列表 → 创建应用后获得 AppID 与密钥</small>
+          <div class="row">
+            <label>百度 AppKey</label>
+            <input id="baiduAppKey" type="password" />
+          </div>
+          <div class="row actions">
+            <button id="btnSettingsCancel">取消</button>
+            <button id="btnSettingsSave" value="default">保存</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
